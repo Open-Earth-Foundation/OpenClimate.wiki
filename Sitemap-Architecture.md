@@ -1,14 +1,12 @@
-# Sitemap architecture
-
 [Sitemaps](https://www.sitemaps.org/) are a way for Web sites to declare what pages exist on their sites, to make it easier for robots like search engine spiders to find them.
 
 The format is XML, and relatively simple. See link above for details.
 
-## Sitemap generation
+# Sitemap generation
 
 One option for sitemaps would be to generate static files on a periodic basis -- say, once per day. We don't really have a place to store these files, and it seems like a big pain, so I opted to instead generate them dynamically from our API server.
 
-## Kubernetes Ingress rules
+# Kubernetes Ingress rules
 
 One of the rules for sitemaps is that they can only include rules on the same server, and in the same "directory", as the the sitemap. So to include all our URLs, the sitemap URLs have to be at the top level of the URL hierarchy -- not under the "/api" path.
 
@@ -19,7 +17,7 @@ Our Ingress rules have two parts:
 
 We need URLs like `/sitemap-*.xml` to go to the API server, too. Unfortunately, that doesn't work with the default Ingress interface. So, we need to use ImplementationDependent backend routes. Fortunately, both AWS and NGINX support using regular expressions for routes.
  
-## Sitemap index
+# Sitemap index
 
 The main limiting factor for sitemaps is that they are limited to 50,000 URLs per sitemap. Since we have >120,000 actors, each with their own URL, that's too many to fit in one sitemap file.
 
@@ -44,7 +42,7 @@ Also, the distribution across sitemaps would probably be uneven, since the LOU i
 
 Instead, I'm using the last two digits (the checksum). There are 100 options there, which isn't too many for the sitemap, and it would allow ~20000 URLs per sitemap, which leaves plenty of space for facilities.
 
-## Sitemaps for public actors
+# Sitemaps for public actors
 
 There's a route /sitemap-country-{id}.xml for each country.
 
@@ -57,7 +55,7 @@ The endpoint gets IDs for these actors:
 
 That's a lot of queries, but it's not usually a lot of data.
 
-## Sitemaps for private actors
+# Sitemaps for private actors
 
 There's a route /sitemap-company-{dd}.xml for each possible pair of digits ('00', '01', .. '99').
 
@@ -70,7 +68,7 @@ That's a lot of queries, but it's not usually a lot of data.
 
 PostgreSQL indices are usually a lot better with prefix match than suffix match, so we may want to add an index for the reverse values at some point.
 
-## Link in robots.txt
+# Link in robots.txt
 
 One way that Web spiders can find our sitemaps is if we submit them to a Web form. I already did this for Google and Bing, which covers most of the Web search market.
 
