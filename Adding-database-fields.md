@@ -40,6 +40,6 @@ You also need to have a `.env` file in your `api` directory. Usually, if you jus
     - Run the tests after changing the API to make sure they succeed!
 5. Document the API change.
     - For the API endpoint that you modified, open `API.md` and add the new property to the endpoint output.
-5. Update the UI.
+6. Update the UI.
    - Add the mock data to the Storybook story. Find the component that will be displaying this data. If the story already exists, add the mock property to `src/stories/<component>.stories.tsx`.
 
