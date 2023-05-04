@@ -10,7 +10,9 @@ This project includes unit tests to ensure the quality and reliability of the co
 To run the tests, follow the steps:
 1. Make sure you have all the dependancies installed by running `npm install --legacy-peer-deps` in the root dir of the project.
 2. Run the following command:
-```npm run test```
+```
+npm run test
+```
 This will run all the tests in the `**__test__**` directory and output a summary of the test results in your terminal.
 
 # Writing Tests
@@ -44,10 +46,18 @@ describe('List component', () => {
   });
 });
 ```
+__From the example above you will note that the component being tested is first imported and then rendered. It accepts props which it uses to manage its local state.__
+
+In this example, we're using `describe` and `it` blocks to organize our test cases. We're rendering a List component with an array of items, and then using `getBy*` methods to get references to the list and each list item. We're then using the `expect` function with Jest matchers to check that the list and items are displayed correctly.
 
 # Test coverage measurement
 
-- TBD, jest --coverage
+To help ensure that all parts of your code are tested, we use test coverage reports. You can generate a test coverage report by running the following command:
+
+```
+npm run test -- --coverage
+
+```
 
 # Running tests at deploy time
 
