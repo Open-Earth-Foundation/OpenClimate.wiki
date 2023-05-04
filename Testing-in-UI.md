@@ -4,22 +4,46 @@ Ideally, this should work for both Open Earth Foundation devs, and Open Source c
 
 # Testing tools
 
-### jest
+### Jest
 This project includes unit tests to ensure the quality and reliability of the code. The tests are written using Jest and React Testing Library.
 ### Running Tests
 To run the tests, follow the steps:
 1. Make sure you have all the dependancies installed by running `npm install --legacy-peer-deps` in the root dir of the project.
 2. Run the following command:
 ``npm run test``
-This will run all the tests in the `**__test__**` directory. Each test file should be named woth the format `**<ComponentName>.tests.tsx**`.
+This will run all the tests in the `**__test__**` directory and output a summary of the test results in your terminal.
 
+# Writing Tests
+### Mocks, properties, state
+All tests are located in the __tests__ directory. Each test file should be named woth the format `**<ComponentName>.tests.tsx**`.
 
+When writing tests, we follow these best practices
+- Write test cases for all possible scenarios and edge cases.
+- Use describe and it blocks to organize your test cases.
+- Use the render function from React Testing Library to render your components.
+- Use the getBy* or queryBy* methods to get a reference to the elements you want to test.
+- Use the expect function with Jest matchers to check that the component behaves as expected.
 
-- cypress
+Here's an example of a test case for a component that renders a list of items:
+`
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import List from '../List';
 
-# Mocks, properties, state
+describe('List component', () => {
+  it('renders a list of items', () => {
+    const items = ['Item 1', 'Item 2', 'Item 3'];
+    render(<List items={items} />);
+    const listElement = screen.getByRole('list');
+    expect(listElement).toBeInTheDocument();
+    items.forEach(item => {
+      const itemElement = screen.getByText(item);
+      expect(itemElement).toBeInTheDocument();
+    });
+  });
+});
 
-- TBD, how it works
+`
 
 # Test coverage measurement
 
