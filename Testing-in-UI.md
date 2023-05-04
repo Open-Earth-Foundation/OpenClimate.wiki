@@ -25,8 +25,8 @@ When writing tests, we follow these best practices
 - Use the expect function with Jest matchers to check that the component behaves as expected.
 
 Here's an example of a test case for a component that renders a list of items:
-`
-import React from 'react';
+
+`import React from 'react';
 import { render, screen } from '@testing-library/react';
 import List from '../List';
 
@@ -41,9 +41,7 @@ describe('List component', () => {
       expect(itemElement).toBeInTheDocument();
     });
   });
-});
-
-`
+});`
 
 # Test coverage measurement
 
