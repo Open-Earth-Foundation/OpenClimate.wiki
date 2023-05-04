@@ -10,7 +10,7 @@ This project includes unit tests to ensure the quality and reliability of the co
 To run the tests, follow the steps:
 1. Make sure you have all the dependancies installed by running `npm install --legacy-peer-deps` in the root dir of the project.
 2. Run the following command:
-``npm run test``
+```npm run test```
 This will run all the tests in the `**__test__**` directory and output a summary of the test results in your terminal.
 
 # Writing Tests
@@ -26,7 +26,8 @@ When writing tests, we follow these best practices
 
 Here's an example of a test case for a component that renders a list of items:
 
-`import React from 'react';
+```
+import React from 'react';
 import { render, screen } from '@testing-library/react';
 import List from '../List';
 
@@ -41,7 +42,8 @@ describe('List component', () => {
       expect(itemElement).toBeInTheDocument();
     });
   });
-});`
+});
+```
 
 # Test coverage measurement
 
