@@ -10,7 +10,7 @@ This project includes unit tests to ensure the quality and reliability of the co
 To run the tests, follow the steps:
 1. Make sure you have all the dependancies installed by running `npm install --legacy-peer-deps` in the root dir of the project.
 2. Run the following command:
-`npm run test`
+``npm run test``
 This will run all the tests in the `**__test__**` directory. Each test file should be named woth the format `**<ComponentName>.tests.tsx**`.
 
 
