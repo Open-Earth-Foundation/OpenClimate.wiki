@@ -57,6 +57,7 @@ To help ensure that all parts of your code are tested, we use test coverage repo
 ```
 npm run test -- --coverage
 ```
+When writing tests, aim for a test coverage of at least 80%.
 
 # Running tests at deploy time
 
