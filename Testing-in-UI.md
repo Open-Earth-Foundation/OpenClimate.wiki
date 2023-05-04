@@ -46,7 +46,7 @@ describe('List component', () => {
   });
 });
 ```
-__From the example above you will note that the component being tested is first imported and then rendered. It accepts props which it uses to manage its local state.__
+_From the example above you will note that the component being tested is first imported and then rendered. It accepts props which it uses to manage its local state._
 
 In this example, we're using `describe` and `it` blocks to organize our test cases. We're rendering a List component with an array of items, and then using `getBy*` methods to get references to the list and each list item. We're then using the `expect` function with Jest matchers to check that the list and items are displayed correctly.
 
@@ -56,7 +56,6 @@ To help ensure that all parts of your code are tested, we use test coverage repo
 
 ```
 npm run test -- --coverage
-
 ```
 
 # Running tests at deploy time
